@@ -1,0 +1,11 @@
+# Generated models: rebuild with `uv run mcjingles build`
+out/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# macOS
+.DS_Store

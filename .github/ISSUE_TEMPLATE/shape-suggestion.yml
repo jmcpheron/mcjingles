@@ -1,0 +1,52 @@
+name: Suggest a cookie shape
+description: Got an idea for a cookie? Describe it or attach a sketch.
+title: "Shape: "
+labels: ["shape suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! You do not need to draw anything properly.
+        A sentence or a photo of a doodle is enough.
+  - type: input
+    id: name
+    attributes:
+      label: What is the shape?
+      placeholder: Snowman, candy cane, Grandpa's fishing hat...
+    validations:
+      required: true
+  - type: dropdown
+    id: set
+    attributes:
+      label: Which set does it belong in?
+      options:
+        - Classic (it was in the original box)
+        - Family (a new Christmas shape of our own)
+        - Whimsical (funny, quirky or satirical)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe it
+      description: What should the outline look like, and what pattern goes on top?
+    validations:
+      required: true
+  - type: textarea
+    id: sketch
+    attributes:
+      label: Sketch or reference picture
+      description: Drag a photo or drawing into this box. Optional.
+  - type: input
+    id: who
+    attributes:
+      label: Who gets the credit?
+      placeholder: Your name as you want it shown, or leave blank
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: A cookie has to survive the oven
+      description: The cookie is about 42 mm across, so shapes need to be chunky.
+      options:
+        - label: It is one piece, with no thin legs, tails or spikes (or I am happy for those to be fattened up)

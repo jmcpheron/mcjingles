@@ -1,0 +1,29 @@
+# Every dimension of the mold, in millimetres. Change a number, rebuild, reprint.
+# A shape can override any of these in the [mold] table of its own .toml file.
+
+[mold]
+# The cookie
+size_mm = 42.0          # longest side of the cookie's footprint
+depth_mm = 8.0          # cookie thickness = cavity depth
+draft_deg = 10.0        # how far the walls lean from vertical so dough lets go
+floor_fillet_mm = 1.0   # rounding where wall meets cavity floor (the cookie's top edge)
+corner_round_mm = 0.6   # rounding applied to every corner of the outline
+
+# Surface detail
+relief_mm = 1.2         # how far detail stands proud of the cookie
+relief_ramp_mm = 0.6    # width of the sloped edge around each detail
+detail_margin_mm = 0.6  # gap kept between detail and the foot of the wall
+min_feature_mm = 1.2    # detail thinner than this gets a warning
+
+# The plastic around it
+base_mm = 2.4           # plastic left under the deepest point
+gap_mm = 5.0            # wall between neighbouring cavities, at the surface
+margin_mm = 6.0         # rim around the outside of a board or coupon
+plate_corner_mm = 6.0   # rounded corners of the plate
+master_base_mm = 3.0    # plate under a positive master
+
+# Meshing and printing
+resolution_mm = 0.1     # height-map grid spacing; smaller is finer and slower
+simplify_mm = 0.005     # mesh simplification tolerance
+bed_mm = 256.0          # printer bed size, for the fit check
+dough_g_per_ml = 1.15   # dough density, for the "how much dough" estimate

@@ -1,0 +1,6 @@
+title = "Bell"
+credit = "The original lineup"
+notes = "Crown knob on top, round clapper below. Plain for now."
+
+# The original bell may have had a raised outline. To try it, uncomment:
+# border_mm = 1.6

@@ -1,0 +1,7 @@
+title = "Reindeer"
+credit = "Our own"
+notes = "Chunky head and antlers. Red sugar on the nose makes it Rudolph."
+
+# Antlers are the thinnest part of any shape so far; a little more size helps them survive.
+[mold]
+size_mm = 46.0

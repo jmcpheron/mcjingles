@@ -1,0 +1,6 @@
+# One of everything: a smaller print for trying all six shapes.
+title = "Sampler six"
+rows = [
+  ["ornament", "wreath", "bell"],
+  ["tree", "star", "reindeer"],
+]

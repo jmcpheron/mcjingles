@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Round ornament with a cap on top and a wide strip across the middle. -->
+  <g id="outline" fill="#d9b98a">
+    <circle cx="50" cy="54" r="44"/>
+    <rect x="40" y="2" width="20" height="16" rx="4"/>
+  </g>
+  <g id="detail">
+    <!-- The wide strip, with its ends following the curve of the ornament -->
+    <path fill="#b5462f" d="M 14.4 46 L 85.6 46 A 36.5 36.5 0 0 1 85.6 62 L 14.4 62 A 36.5 36.5 0 0 1 14.4 46 Z"/>
+    <!-- A thin line above and below it -->
+    <g fill="none" stroke="#b5462f" stroke-width="4.2" stroke-linecap="round">
+      <path d="M 25 36 L 75 36"/>
+      <path d="M 25 72 L 75 72"/>
+    </g>
+  </g>
+</svg>

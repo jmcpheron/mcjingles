@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Bell with a crown knob on top and a round clapper below the rim, left plain. -->
+  <g id="outline" fill="#d9b98a">
+    <path d="M 50 3
+             C 55 3, 58 7, 57 12
+             C 68 16, 73 30, 74 48
+             C 75 62, 82 72, 93 79
+             L 93 86 L 61 86
+             A 11 11 0 0 1 39 86
+             L 7 86 L 7 79
+             C 18 72, 25 62, 26 48
+             C 27 30, 32 16, 43 12
+             C 42 7, 45 3, 50 3 Z"/>
+  </g>
+</svg>

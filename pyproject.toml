@@ -1,0 +1,33 @@
+[project]
+name = "mcjingles"
+version = "0.1.0"
+description = "Parametric 3D-printable press molds for our family's anise Christmas cookies"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "trimesh>=4.4",
+    "numpy>=1.26",
+    "shapely>=2.2.0",
+    "svgelements>=1.9.6",
+    "scipy>=1.18.1",
+    "pillow>=13.0.0",
+    "networkx>=3.7",
+    "lxml>=6.2.1",
+    "manifold3d>=4.0.0",
+]
+
+[project.scripts]
+mcjingles = "mcjingles.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cad/mcjingles"]
+
+[tool.pytest.ini_options]
+testpaths = ["cad/tests"]

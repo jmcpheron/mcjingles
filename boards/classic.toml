@@ -1,0 +1,7 @@
+# The original lineup as we remember it: ornament, wreath, bell, tree and star.
+title = "Classic twelve"
+rows = [
+  ["ornament", "wreath", "bell", "tree"],
+  ["star", "ornament", "wreath", "bell"],
+  ["tree", "star", "ornament", "wreath"],
+]
