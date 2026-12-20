@@ -25,6 +25,12 @@ with a strip, and a wreath with a rope of ridges.
 We do not have a real cookie to measure. If a bag turns up, photograph a few on
 a ruler, flat and edge-on, and update `size_mm` and `depth_mm` in `mold.toml`.
 
+**Since this was written, the box photo has been measured.** The originals were
+rounder, fatter and thinner than these first drawings: about 45 mm across and
+5.5 mm thick, with a plain round ornament and a finely crimped wreath. The
+write-up is [site/content/cookies.md](../site/content/cookies.md). The drawings
+and `mold.toml` have not been changed to match yet.
+
 ## The press board
 
 A plate with a grid of shallow cavities, one per cookie, the same idea as a
@@ -81,7 +87,7 @@ drawing or `mold.toml`, not by opening it in CAD.
 ## Fill and bake
 
 To be tested and corrected as we go. Record every attempt in
-[the bake log](../recipe/anise-shortbread.md#bake-log).
+[the bake log](../site/content/recipe.md#bake-log).
 
 1. **Chill the dough** until firm but pressable.
 2. **Dust the cavity** lightly with flour and tap out the excess.

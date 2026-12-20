@@ -1,6 +1,9 @@
 # Generated models: rebuild with `uv run mcjingles build`
 out/
 
+# The built website: rebuild with `uv run mcjingles site`
+_site/
+
 # Python
 .venv/
 __pycache__/

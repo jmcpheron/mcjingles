@@ -1,6 +1,7 @@
 # Licence for designs, docs and the recipe
 
-The code in `cad/` is under the MIT licence in [LICENSE](LICENSE).
+The code in `cad/`, `investigation/`, `site/templates/` and `site/static/` (apart
+from its pictures) is under the MIT licence in [LICENSE](LICENSE).
 
 Everything else in this repository is licensed under
 **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**:
@@ -8,7 +9,9 @@ Everything else in this repository is licensed under
 - the shape drawings in `shapes/` and board layouts in `boards/`
 - the 3D models generated from them
 - the documentation and pictures in `docs/`
-- the recipe in `recipe/`
+- the words, pictures and recipe of the website in `site/content/` and `site/static/img/`,
+  except the cropped photographs in `site/static/img/box/`, which come from someone
+  else's packaging and are shown only to study the cookie shapes
 
 Copyright (c) 2026 McJingles contributors.
 

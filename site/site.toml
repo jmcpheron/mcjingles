@@ -1,0 +1,18 @@
+# Settings for the whole website. Pages live in content/, one Markdown file each.
+
+title = "McJingles"
+tagline = "Rebuilding the Christmas cookies my grandma mailed from Chicago"
+description = "A family project to recreate Jingles, the anise Christmas cookies with red and green sugar: the detective work, a 3D-printed mold, the recipe, and shapes of our own."
+
+# Shown in the footer. Change it to however you want to be credited.
+author = "jmcpheron"
+author_url = "https://github.com/jmcpheron"
+
+# Where the code lives. Used for "edit this page" and "suggest a shape" links.
+repo = "https://github.com/jmcpheron/mcjingles"
+
+# Pages in the menu, in order, by file name in content/ (without .md).
+nav = ["cookies", "mold", "recipe", "shapes", "lab", "ai"]
+
+# The 3D library the viewer loads, pinned to one version.
+three = "https://cdn.jsdelivr.net/npm/three@0.187.0"

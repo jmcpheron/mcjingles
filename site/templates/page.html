@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="prose{% if page.meta.get('wide') %} is-wide{% endif %}">
+  <header class="page-head">
+{% if page.meta.get('kicker') %}
+    <p class="kicker">{{ page.meta.kicker }}</p>
+{% endif %}
+    <h1>{{ page.title }}</h1>
+{% if page.meta.get('summary') %}
+    <p class="lede">{{ page.meta.summary }}</p>
+{% endif %}
+{% if page.meta.get('status') %}
+    <p class="status"><span>Where this stands</span> {{ page.meta.status }}</p>
+{% endif %}
+  </header>
+{{ content }}
+  <footer class="page-foot">
+    <a href="{{ site.repo }}/blob/main/site/content/{{ page.source.name }}">Edit this page on GitHub</a>
+  </footer>
+</article>
+{% endblock %}

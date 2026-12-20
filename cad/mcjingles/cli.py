@@ -1,4 +1,4 @@
-"""Command line: ``mcjingles check | build | preview | render``."""
+"""Command line: ``mcjingles check | build | preview | render | site``."""
 
 from __future__ import annotations
 
@@ -179,6 +179,20 @@ def cmd_render(args, root: Path) -> int:
     return status
 
 
+def cmd_site(args, root: Path) -> int:
+    from . import site
+
+    out = (root / args.out).resolve()
+    if out == root or root.is_relative_to(out):
+        print(f"refusing to build the site into {out}: it would replace the project", file=sys.stderr)
+        return 2
+    pages = site.build_site(root, out, downloads=args.downloads)
+    print(f"{len(pages)} page(s) written to {_rel(out, root)}/")
+    if args.serve:
+        site.serve(out, args.port)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="mcjingles", description="Build cookie press molds from SVG drawings."
@@ -217,11 +231,18 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--blender", help="path to the Blender program")
     p.set_defaults(func=cmd_render)
 
+    p = sub.add_parser("site", help="build the website into _site/")
+    p.add_argument("--out", default="_site", help="output folder (replaced on every build)")
+    p.add_argument("--downloads", action="store_true", help="also build the printable 3MF files (slower)")
+    p.add_argument("--serve", action="store_true", help="then serve it at http://127.0.0.1:8000/")
+    p.add_argument("--port", type=int, default=8000, help="port for --serve")
+    p.set_defaults(func=cmd_site)
+
     args = parser.parse_args(argv)
     try:
         root = find_root()
         return args.func(args, root)
-    except (ShapeError, MeshError, ValueError, FileNotFoundError) as exc:
+    except (ShapeError, MeshError, ValueError, FileNotFoundError) as exc:  # SiteError is a ValueError
         print(f"error: {exc}", file=sys.stderr)
         return 1
 

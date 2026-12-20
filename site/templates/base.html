@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.slug %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.meta.get('summary', site.description) | e }}">
+  <meta property="og:title" content="{{ page.title | e }} · {{ site.title }}">
+  <meta property="og:description" content="{{ page.meta.get('summary', site.description) | e }}">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="{{ root }}img/cookie.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ root }}css/site.css">
+{% if page.meta.get('scripts') %}
+  <script type="importmap">
+  { "imports": { "three": "{{ site.three }}/build/three.module.js", "three/addons/": "{{ site.three }}/examples/jsm/" } }
+  </script>
+{% endif %}
+</head>
+<body class="page-{{ page.slug or 'home' }}">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="wordmark" href="{{ root }}">
+      <img src="{{ root }}img/cookie.svg" alt="" width="34" height="34">
+      <span>{{ site.title }}</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+{% for item in nav %}
+        <li><a href="{{ root }}{{ item.url }}"{% if item.slug == page.slug %} aria-current="page"{% endif %}>{{ item.meta.get('nav', item.title) }}</a></li>
+{% endfor %}
+      </ul>
+    </nav>
+  </div>
+  <div class="sprinkles" aria-hidden="true"></div>
+</header>
+
+<main id="main" data-root="{{ root }}">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="sprinkles" aria-hidden="true"></div>
+  <div class="bar">
+    <p>
+      A homemade homage by <a href="{{ site.author_url }}">{{ site.author }}</a> and family.
+      Not affiliated with, or endorsed by, the makers of Jingles or Santa's Favorites cookies.
+    </p>
+    <p>
+      Everything is open: <a href="{{ site.repo }}">code, drawings and recipe on GitHub</a>.
+      Code is MIT; drawings, models, words and recipe are CC BY-SA 4.0.
+      <span class="built">Built {{ built }}.</span>
+    </p>
+  </div>
+</footer>
+{% for script in page.meta.get('scripts', []) %}
+<script type="module" src="{{ root }}js/{{ script }}.js"></script>
+{% endfor %}
+</body>
+</html>

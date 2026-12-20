@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker">A family cookie project</p>
+    <h1>{{ site.tagline }}</h1>
+{{ content }}
+  </div>
+  <div class="hero-viewer">
+    <div class="viewer" data-shape="wreath" data-mode="cookie" data-spin="1" data-controls="mini"></div>
+    <p class="caption">Our wreath, straight from the mold file. Drag to turn it.</p>
+  </div>
+</section>
+
+<section class="sections" aria-label="Sections">
+{% for item in nav %}
+  <a class="card" href="{{ root }}{{ item.url }}">
+    <p class="kicker">{{ item.meta.get('kicker', '') }}</p>
+    <h2>{{ item.title }}</h2>
+    <p>{{ item.meta.get('summary', '') }}</p>
+{% if item.meta.get('status') %}
+    <p class="status"><span>Now</span> {{ item.meta.status }}</p>
+{% endif %}
+  </a>
+{% endfor %}
+</section>
+{% endblock %}
