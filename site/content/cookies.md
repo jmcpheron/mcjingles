@@ -131,8 +131,8 @@ the geometry that was fitted, not part of the cookie.
 </ul>
 <p class="confidence">Confidence: high for the outline, low for the exact pattern.</p>
 <div class="redo">
-<img src="{{ root }}img/previews/wreath.png" alt="The redrawn wreath: round with forty small flutes, a ridge just inside the edge, a ridge round a tiny centre hole, and short scattered marks between the two.">
-<p><strong>Redrawn.</strong> Round, 40 flutes, a tiny hole. A ridge inside the edge and another round the hole fence the sugar in, with scattered marks between them for greenery. I went with what I remember over the net of ridges, which I can't make out line for line.</p>
+<img src="{{ root }}img/previews/wreath.png" alt="The redrawn wreath: eight big rounded petals, a ridge following them just inside the edge, a ridge round a tiny centre hole, and short scattered marks between the two.">
+<p><strong>Redrawn.</strong> Eight big petals and a tiny hole. A ridge inside the edge and another round the hole fence the sugar in, with scattered marks between them for greenery. Here I went with what I remember over the photo: big petals rather than a fine crimp, and marks rather than a net of ridges.</p>
 </div>
 </div>
 

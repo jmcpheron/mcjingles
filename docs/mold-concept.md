@@ -29,7 +29,8 @@ a ruler, flat and edge-on, and update `size_mm` and `depth_mm` in `mold.toml`.
 rounder, fatter and thinner than these first drawings: about 45 mm across and
 5.5 mm thick, with a plain round ornament and a finely crimped wreath. The
 write-up is [site/content/cookies.md](../site/content/cookies.md). The wreath
-has been redrawn to match; the other four drawings and `mold.toml` have not yet.
+has been redrawn (with big petals, from memory, rather than the photo's fine
+crimp); the other four drawings and `mold.toml` have not been changed yet.
 
 ## The press board
 

@@ -1,3 +1,5 @@
 title = "Wreath"
 credit = "The original lineup"
-notes = "Round with a crimped edge and a tiny hole. A ridge inside the edge and another round the hole fence in the sugar; scattered marks between them are the greenery."
+notes = "Eight big rounded petals and a tiny hole. A ridge inside the edge and another round the hole fence in the sugar; scattered marks between them are the greenery."
+
+border_mm = 2.3   # the two ridges: one follows the petals, one circles the hole

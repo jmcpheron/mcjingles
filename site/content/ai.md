@@ -83,6 +83,10 @@ them side by side, and picked the one whose marks were spread most evenly. The
 ridges are grooves in the mold, so they stand up on the cookie and fence the
 sugar in.
 
+**Third go.** It had also given the wreath the fine crimped edge from the
+photo, which I hadn't asked for. I said no: six to eight big petals. That was
+one more sentence and one more round of side-by-side pictures.
+
 ## 4. Reading shapes off a tilted photo
 
 **The ask.** "These are at an angle, so do whatever you can to figure out the
