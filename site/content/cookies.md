@@ -3,7 +3,7 @@ title = "The cookies I remember"
 nav = "The cookies"
 kicker = "Detective work"
 summary = "What were Jingles, exactly? I have a memory, one photo of a box, and no cookie to measure. So I un-tilted the photo."
-status = "Shapes measured from the box photo. The drawings have not been redone to match yet."
+status = "Shapes measured from the box photo. The wreath has been redrawn; the other four have not yet."
 wide = false
 +++
 
@@ -121,15 +121,19 @@ the geometry that was fitted, not part of the cookie.
 <div class="pair">
 <div class="two">
 <div><img src="{{ root }}img/box/untilted-wreath.jpg" alt="The wreath cookie seen from above: round with a finely crimped edge, a small centre hole and a net of ridges."><span>From the box</span></div>
-<div><img src="{{ root }}img/previews/wreath.png" alt="My first drawing of the wreath, with twelve large scallops and a big hole."><span>My first draft</span></div>
+<div><img src="{{ root }}img/first-drafts/wreath.png" alt="My first drawing of the wreath, with twelve large scallops and a big hole."><span>My first draft</span></div>
 </div>
 <h3>Wreath</h3>
 <ul>
 <li>Round, with a fine crimped edge: roughly 40 to 50 small flutes that run right down the side, like a tart crust.</li>
-<li>A small hole sitting in a dimple, about a sixth of the width in all. Mine is twice too big.</li>
+<li>A small hole sitting in a dimple, about a sixth of the width in all. My first draft's was twice too big.</li>
 <li>The face is a criss-cross net of ridges with little diamond pockets. That is what held the sugar.</li>
 </ul>
 <p class="confidence">Confidence: high for the outline, low for the exact pattern.</p>
+<div class="redo">
+<img src="{{ root }}img/previews/wreath.png" alt="The redrawn wreath: round with forty small flutes, a ridge just inside the edge, a ridge round a tiny centre hole, and short scattered marks between the two.">
+<p><strong>Redrawn.</strong> Round, 40 flutes, a tiny hole. A ridge inside the edge and another round the hole fence the sugar in, with scattered marks between them for greenery. I went with what I remember over the net of ridges, which I can't make out line for line.</p>
+</div>
 </div>
 
 <div class="pair">
@@ -218,6 +222,8 @@ would love to see it. [Open an issue]({{ site.repo }}/issues) and tell me.
 
 The five classic drawings get redone to these proportions, and the mold gets
 shallower. The first drafts stay on this page as the "before".
+
+The wreath is done first. The other four, and the shallower mold, are still to come.
 
 ## Try it yourself
 

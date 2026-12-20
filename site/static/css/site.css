@@ -179,6 +179,8 @@ a.btn { display: inline-block; text-decoration: none; }
 .pair h3 { margin: 0.8rem 0.2rem 0.3rem; }
 .pair p, .pair ul { margin: 0 0.2rem 0.5rem; font-size: 0.95rem; }
 .pair ul { padding-left: 1.1rem; }
+.pair .redo { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.7rem; align-items: center; margin: 0.7rem 0.2rem 0.2rem; padding-top: 0.7rem; border-top: 1px dashed var(--line); }
+.pair .redo p { margin: 0; font-size: 0.9rem; }
 .confidence { font-size: 0.85rem; color: var(--soft-ink); }
 
 /* ---------- numbered step strip ---------- */

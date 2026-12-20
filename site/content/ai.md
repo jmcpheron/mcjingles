@@ -76,6 +76,13 @@ fatter.
 
 **Lesson.** Build the checker before the content. It will catch you first.
 
+**Second go.** After the photo was measured I asked for the wreath again, in
+one spoken sentence: a ridge round the outside, a ridge round a tiny hole,
+scattered hash marks between. It laid out six versions of the scatter, showed
+them side by side, and picked the one whose marks were spread most evenly. The
+ridges are grooves in the mold, so they stand up on the cookie and fence the
+sugar in.
+
 ## 4. Reading shapes off a tilted photo
 
 **The ask.** "These are at an angle, so do whatever you can to figure out the

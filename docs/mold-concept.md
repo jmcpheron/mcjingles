@@ -20,7 +20,7 @@ The lineup as the family remembers it from the Jingles box:
 In the box art the cookies look flat and fairly thin, with shallow pressed
 lines rather than deep sculpting, and the sugar does most of the decorating.
 The shapes in `shapes/classic/` follow that: three plain shapes, an ornament
-with a strip, and a wreath with a rope of ridges.
+with a strip, and a wreath with ridges that fence in the sugar.
 
 We do not have a real cookie to measure. If a bag turns up, photograph a few on
 a ruler, flat and edge-on, and update `size_mm` and `depth_mm` in `mold.toml`.
@@ -28,8 +28,8 @@ a ruler, flat and edge-on, and update `size_mm` and `depth_mm` in `mold.toml`.
 **Since this was written, the box photo has been measured.** The originals were
 rounder, fatter and thinner than these first drawings: about 45 mm across and
 5.5 mm thick, with a plain round ornament and a finely crimped wreath. The
-write-up is [site/content/cookies.md](../site/content/cookies.md). The drawings
-and `mold.toml` have not been changed to match yet.
+write-up is [site/content/cookies.md](../site/content/cookies.md). The wreath
+has been redrawn to match; the other four drawings and `mold.toml` have not yet.
 
 ## The press board
 
