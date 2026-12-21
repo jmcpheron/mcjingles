@@ -8,6 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from . import press
 from .config import find_root, load_params
 from .mesh import MeshError, export
 from .products import (
@@ -22,7 +23,7 @@ from .products import (
 from .relief import cookie_tile
 from .shapes import Shape, ShapeError, find_shapes, load_all
 
-KINDS = ("coupon", "master", "cookie")
+KINDS = ("cutter", "stamp", "stamped", "assembly", "coupon", "master", "cookie")
 BLENDER_PATHS = (
     "/Applications/Blender.app/Contents/MacOS/Blender",
     "/usr/bin/blender",
@@ -78,6 +79,8 @@ def _report(product: Product, files: list[Path], root: Path, bed_mm: float, dens
     )
     if product.kind in ("coupon", "board"):
         line += f"  holds {product.dough_ml * density:.0f} g dough"
+    if product.kind == "stamped":
+        line += f"  about {product.dough_ml * density:.0f} g dough"
     if not fits:
         line += f"  DOES NOT FIT a {bed_mm:g} mm bed"
     print(line)
@@ -102,8 +105,20 @@ def cmd_build(args, root: Path) -> int:
     if missing:
         raise ShapeError(f"no shape called {', '.join(missing)}. Available: {', '.join(all_shapes)}")
 
-    makers = {"coupon": make_coupon, "master": make_master, "cookie": make_cookie}
+    makers = {
+        "cutter": press.make_cutter,
+        "stamp": press.make_stamp,
+        "stamped": press.make_stamped_cookie,
+        "assembly": press.make_assembly,
+        "coupon": make_coupon,
+        "master": make_master,
+        "cookie": make_cookie,
+    }
     ok = True
+    if "stamp" in kinds:  # one handle fits every stamp
+        product = press.make_handle(params)
+        files = export(product.mesh, out / "stamp" / product.name, formats)
+        ok &= _report(product, files, root, params.bed_mm, params.dough_g_per_ml)
     for name in wanted:
         shape = all_shapes[name]
         for warning in shape.warnings:
@@ -114,7 +129,7 @@ def cmd_build(args, root: Path) -> int:
             ok &= _report(product, files, root, params.bed_mm, params.dough_g_per_ml)
 
     boards = find_boards(root)
-    board_names = [] if args.no_boards else (args.boards or ([] if args.shapes else list(boards)))
+    board_names = [] if args.boards is None else (args.boards or list(boards))
     for name in board_names:
         if name not in boards:
             print(f"no board called {name!r}. Available: {', '.join(boards)}", file=sys.stderr)
@@ -205,10 +220,9 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_check)
 
     p = sub.add_parser("build", help="write printable STL and 3MF files")
-    p.add_argument("shapes", nargs="*", help="shape names (default: all, plus every board)")
-    p.add_argument("--kinds", default="coupon,master", help=f"comma list of {', '.join(KINDS)}")
-    p.add_argument("--boards", nargs="*", help="board names to build (default: all, if no shapes named)")
-    p.add_argument("--no-boards", action="store_true", help="skip boards")
+    p.add_argument("shapes", nargs="*", help="shape names (default: all)")
+    p.add_argument("--kinds", default="cutter,stamp", help=f"comma list of {', '.join(KINDS)}")
+    p.add_argument("--boards", nargs="*", help="also build press boards: name them, or none for all")
     p.add_argument("--formats", default="stl,3mf", help="comma list of mesh formats")
     p.add_argument("--res", type=float, help="grid spacing in mm (default: from mold.toml)")
     p.add_argument("--board-res", type=float, help="grid spacing for boards only")

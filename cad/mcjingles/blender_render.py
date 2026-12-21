@@ -19,7 +19,7 @@ samples = int(argv[3]) if len(argv) > 3 else 96
 
 # Colour by what the file is: cookies are dough, everything else is printed plastic.
 name = model.replace("\\", "/").rsplit("/", 1)[-1]
-if name.startswith("cookie-"):
+if name.startswith(("cookie-", "stamped-")):
     colour, roughness = (0.76, 0.52, 0.27, 1.0), 0.85
 elif name.startswith("master-"):
     colour, roughness = (0.80, 0.80, 0.78, 1.0), 0.45
@@ -62,10 +62,15 @@ floor.data.materials.append(floor_material)
 aspect = 3 / 2
 wide_angle = math.radians(28)
 tall_angle = 2 * math.atan(math.tan(wide_angle / 2) / aspect)
-elevation = math.radians(52)
+# Tall stacks of parts are seen from lower down and a little to one side.
+stack = name.startswith("assembly-")
+elevation = math.radians(22 if stack else 52)
+turn = math.radians(-38 if stack else 0)
 centre = Vector((0, 0, size.z * 0.5))
-toward_camera = Vector((0, -math.cos(elevation), math.sin(elevation)))
-right = Vector((1, 0, 0))
+toward_camera = Vector(
+    (math.sin(turn) * math.cos(elevation), -math.cos(turn) * math.cos(elevation), math.sin(elevation))
+)
+right = Vector((math.cos(turn), math.sin(turn), 0))
 up = toward_camera.cross(right) * -1
 distance = 0.0
 for sx in (-0.5, 0.5):

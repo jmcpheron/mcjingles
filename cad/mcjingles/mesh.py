@@ -25,12 +25,37 @@ def rounded_rect_cells(nx: int, ny: int, res: float, radius: float) -> np.ndarra
     return (dx[None, :] ** 2 + dy[:, None] ** 2) <= radius**2
 
 
+def to_trimesh(solid: manifold3d.Manifold) -> trimesh.Trimesh:
+    """A checked, printable mesh from a solid."""
+    if solid.status() != manifold3d.Error.NoError:
+        raise MeshError(f"mesh is not a valid solid: {solid.status()}")
+    out = solid.to_mesh()
+    mesh = trimesh.Trimesh(
+        vertices=np.asarray(out.vert_properties[:, :3], dtype=np.float64),
+        faces=np.asarray(out.tri_verts, dtype=np.int64),
+        process=False,
+    )
+    if not mesh.is_watertight or mesh.volume <= 0:
+        raise MeshError("mesh came out with holes in it")
+    return mesh
+
+
 def solid_from_heights(
     top: np.ndarray,
     res: float,
     cells: np.ndarray | None = None,
     simplify_mm: float = 0.005,
 ) -> trimesh.Trimesh:
+    """Build the solid lying between z = 0 and the surface ``top``, as a mesh."""
+    return to_trimesh(heights_solid(top, res, cells, simplify_mm))
+
+
+def heights_solid(
+    top: np.ndarray,
+    res: float,
+    cells: np.ndarray | None = None,
+    simplify_mm: float = 0.005,
+) -> manifold3d.Manifold:
     """Build the solid lying between z = 0 and the surface ``top``.
 
     ``top`` holds one height per grid point. ``cells`` says which grid squares
@@ -102,15 +127,26 @@ def solid_from_heights(
         raise MeshError(f"mesh is not a valid solid: {solid.status()}")
     if simplify_mm > 0:
         solid = solid.simplify(simplify_mm)
-    out = solid.to_mesh()
-    mesh = trimesh.Trimesh(
-        vertices=np.asarray(out.vert_properties[:, :3], dtype=np.float64),
-        faces=np.asarray(out.tri_verts, dtype=np.int64),
-        process=False,
-    )
-    if not mesh.is_watertight or mesh.volume <= 0:
-        raise MeshError("mesh came out with holes in it")
-    return mesh
+    return solid
+
+
+def prism(shape, height: float) -> manifold3d.Manifold:
+    """A flat drawing (shapely polygon or polygons) stood up ``height`` mm from z = 0."""
+    from shapely.geometry.polygon import orient
+
+    contours = []
+    for poly in getattr(shape, "geoms", [shape]):
+        if poly.is_empty:
+            continue
+        poly = orient(poly, 1.0)  # outside anticlockwise, holes clockwise
+        for ring in (poly.exterior, *poly.interiors):
+            contours.append(np.asarray(ring.coords[:-1], dtype=np.float64))
+    if not contours:
+        raise MeshError("nothing to build: the drawing is empty")
+    solid = manifold3d.Manifold.extrude(manifold3d.CrossSection(contours), float(height))
+    if solid.is_empty():
+        raise MeshError("nothing to build: the drawing has no area")
+    return solid
 
 
 def export(mesh: trimesh.Trimesh, stem: Path, formats: tuple[str, ...] = ("stl", "3mf")) -> list[Path]:

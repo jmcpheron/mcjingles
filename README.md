@@ -9,12 +9,12 @@ family's attempt to make them again.
 This repo holds:
 
 1. **The detective work**: what the cookies looked like, measured from a photo of the box.
-2. **A 3D-printable press mold** that shapes the cookies, generated from simple drawings.
+2. **A 3D-printable cutter and stamp** for each shape, generated from simple drawings.
 3. **The recipe**, pieced together from other people's attempts and the label, with a log of each test bake.
 4. **A way for the family to add shapes**: draw one in the browser, or just ask for one.
 5. **The website** itself, including a 3D viewer and a Shape Lab.
 
-![The classic twelve-cavity press board](docs/renders/board-classic.jpg)
+![The wreath's cutter, stamp and handle, pulled apart](docs/renders/assembly-wreath.jpg)
 
 ![All six cookie shapes](docs/previews/all-shapes.png)
 
@@ -23,9 +23,10 @@ of Jingles or Santa's Favorites cookies, and every shape here was drawn from scr
 
 ## Status
 
-Design stage. The molds build and pass their checks, but **nothing has been
-printed or baked yet**. The first job is printing single-cavity test coupons to
-tune depth, wall slope and detail. See [docs/mold-concept.md](docs/mold-concept.md).
+Design stage, second attempt. The first plan was a one-piece press board; it
+wasn't working, so each shape is now a **cutter** for the outline and a **stamp**
+for the pattern. Those files build and pass their checks, but they have not been
+printed yet.
 
 The shapes below are first drafts, drawn from memory. The box photo has since
 been measured ([site/content/cookies.md](site/content/cookies.md)) and the
@@ -45,20 +46,31 @@ classic five are due to be redrawn: rounder, fatter and thinner.
 The classic five are the lineup as we remember it from the box. `shapes/family/`
 is for our own additions and `shapes/whimsical/` is for the funny ones.
 
-## How the mold works
+## How the tools work
 
-It is a press board, like a speculaas board: a plate of shallow cavities. Press
-cold dough in, scrape it flush, chill, knock the cookies out, add sugar, bake.
-The printed plastic only ever touches cold dough and never goes in the oven.
+Each shape is two printed parts, plus one handle shared by all of them.
 
-Each shape can be built four ways:
+1. Roll out cold dough and cut it with the **cutter**. Leave the cutter in place.
+2. Press the **stamp** down inside the cutter. Held in by the cutter wall, the
+   dough can only move up into the stamp's pattern.
+3. The stamp's back plate lands on the cutter's rim, which sets the cookie's
+   thickness. Lift the stamp, lift the cutter, add sugar, bake.
+
+The **handle** slides into a dovetail slot on the stamp's back. The printed
+plastic only ever touches cold dough and never goes in the oven.
 
 | Output | What it is for |
 | --- | --- |
-| `coupon-<shape>` | One cavity in a small plate. A quick print for testing |
-| `board-<name>` | A full board of cavities, laid out in `boards/<name>.toml` |
-| `master-<shape>` | The cookie standing on a plate, for casting a food-grade silicone mold |
-| `cookie-<shape>` | The cookie on its own, for pictures |
+| `cutter-<shape>` | Cuts the outline. Prints rim down, sharp edge up |
+| `stamp-<shape>` | Presses the pattern. Prints back down, pattern up |
+| `handle` | Slides into any stamp. Prints lying on its side |
+| `stamped-<shape>` | The cookie the pair should make, for pictures |
+| `assembly-<shape>` | The three parts pulled apart, for pictures |
+
+The first attempt is still buildable: `coupon-<shape>` (one cavity in a small
+plate), `board-<name>` (a full press board laid out in `boards/<name>.toml`),
+`master-<shape>` (the cookie on a plate, for casting silicone) and
+`cookie-<shape>` (that cookie on its own).
 
 ## Build the models
 
@@ -67,7 +79,7 @@ You need [uv](https://docs.astral.sh/uv/). Then, from this folder:
 ```sh
 uv sync                    # one-time setup
 uv run mcjingles check     # read every shape, report sizes and warnings
-uv run mcjingles build     # write STL and 3MF files to out/
+uv run mcjingles build     # write every cutter and stamp, and the handle, to out/
 uv run mcjingles preview   # redraw the cookie pictures in docs/previews/
 uv run mcjingles site      # build the website into _site/
 uv run pytest              # run the tests
@@ -76,22 +88,28 @@ uv run pytest              # run the tests
 Useful variations:
 
 ```sh
-uv run mcjingles build star --kinds coupon         # just the star test coupon
-uv run mcjingles build --boards classic            # just the twelve-cavity board
-uv run mcjingles render out/board/board-classic.stl  # 3D picture (needs Blender)
+uv run mcjingles build wreath                        # just the wreath's cutter and stamp
+uv run mcjingles build star --kinds stamped,assembly # picture models for the star
+uv run mcjingles build star --kinds coupon --boards  # the old press molds
+uv run mcjingles render out/stamp/stamp-wreath.stl   # 3D picture (needs Blender)
 ```
 
-Every dimension lives in [`mold.toml`](mold.toml): cookie size, depth, wall
-slope, detail height and so on. Change a number, rebuild, reprint.
+Every dimension lives in [`mold.toml`](mold.toml): cookie size and thickness,
+cutter height, how loosely the stamp and handle fit, detail height and so on.
+Change a number, rebuild, reprint.
 
 ## Print it
 
-Starting points, not yet tested:
+Starting points, not yet tested. Nothing needs supports.
 
-- Cavity side up, no supports needed. Nothing in the mold overhangs.
-- PETG, 0.4 mm nozzle, 0.12 mm layers for clean cavity walls.
-- 3 walls, 15% infill, 5 top layers.
-- Print one coupon before committing to a whole board (about 245 mL of plastic if solid).
+- **Cutter:** rim down, sharp edge up. 0.2 mm layers.
+- **Stamp:** back plate down, pattern up. 0.12 mm layers for a clean pattern.
+  The roof of the handle slot is a 13 mm bridge.
+- **Handle:** lying on its side. 0.2 mm layers.
+- PETG, 0.4 mm nozzle, 3 walls, 15% infill.
+- Print one shape's cutter and stamp, plus the handle, and test the fits before
+  printing the rest. If the handle is tight, raise `slot_fit_mm`; if the stamp
+  binds in the cutter, raise `stamp_gap_mm`.
 
 Read the food-safety notes in [docs/mold-concept.md](docs/mold-concept.md#food-safety) first.
 

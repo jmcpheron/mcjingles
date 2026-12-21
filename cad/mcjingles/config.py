@@ -36,6 +36,19 @@ class MoldParams:
     plate_corner_mm: float = 6.0  # rounded corners of the plate
     master_base_mm: float = 3.0  # plate thickness under a positive master
 
+    # Cutter and stamp
+    cookie_mm: float = 6.0  # thickness of a cut-and-stamped cookie
+    cutter_height_mm: float = 14.0  # cutting edge to rim
+    cutter_wall_mm: float = 1.2  # wall thickness
+    cutter_edge_mm: float = 0.45  # wall thickness at the cutting edge
+    cutter_rim_mm: float = 4.0  # width of the rim you press on
+    stamp_gap_mm: float = 0.35  # play between the stamp and the cutter wall, each side
+    stamp_plate_mm: float = 5.0  # thickness of the stamp's back plate
+    slot_width_mm: float = 10.0  # handle slot, at the back surface
+    slot_depth_mm: float = 3.0  # handle slot, how deep
+    slot_fit_mm: float = 0.2  # play between the handle and its slot, each side
+    handle_length_mm: float = 30.0  # how long the handle is
+
     # Meshing and printing
     resolution_mm: float = 0.1  # height-map grid spacing
     simplify_mm: float = 0.005  # mesh simplification tolerance

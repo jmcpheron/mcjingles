@@ -154,24 +154,37 @@ def copy_tree(src: Path, dst: Path) -> None:
 
 def build_downloads(root: Path, out: Path, shapes: list[Shape], params: MoldParams) -> list[dict]:
     """Build the printable files and list them for the downloads table."""
+    from . import press
     from .mesh import export
-    from .products import find_boards, load_board, make_board, make_coupon
 
     folder = out / "downloads"
-    by_name = {s.name: s for s in shapes}
     files = []
+
+    def add(product, title: str, what: str) -> None:
+        (path,) = export(product.mesh, folder / product.name, ("3mf",))
+        files.append(_download_row(path, out, title, what, *product.size))
+
+    add(press.make_handle(params), "Handle", "One fits every stamp")
     for shape in shapes:
-        product = make_coupon(shape)
-        (path,) = export(product.mesh, folder / product.name, ("3mf",))
-        x, y, z = product.size
-        files.append(_download_row(path, out, f"{shape.title or shape.name} test coupon", "One cavity", x, y, z))
-    for name, board_path in find_boards(root).items():
-        layout = load_board(board_path)
-        product = make_board(layout, by_name, params)
-        (path,) = export(product.mesh, folder / product.name, ("3mf",))
-        x, y, z = product.size
-        files.append(_download_row(path, out, layout.title, f"{product.cookies} cavities", x, y, z))
+        title = shape.title or shape.name
+        add(press.make_cutter(shape), f"{title} cutter", "Cuts the outline")
+        add(press.make_stamp(shape), f"{title} stamp", "Presses the pattern")
     return files
+
+
+def press_records(shapes: list[Shape], params: MoldParams) -> list[dict]:
+    """What the cutter-and-stamp set for each shape comes to, for the mold page."""
+    from . import press
+
+    return [
+        {
+            "name": shape.name,
+            "title": shape.title or shape.name.title(),
+            "dough_g": round(press.stamped_volume_ml(shape) * params.dough_g_per_ml, 1),
+            "thickness_mm": shape.params.cookie_mm,
+        }
+        for shape in shapes
+    ]
 
 
 def _download_row(path: Path, out: Path, title: str, what: str, x: float, y: float, z: float) -> dict:
@@ -232,6 +245,7 @@ def build_site(root: Path, out: Path, downloads: bool = False, today: date | Non
         "shapes": records,
         "params": params,
         "downloads": download_files,
+        "press": press_records(shapes, params),
         "built": (today or date.today()).isoformat(),
     }
     render_pages(pages, env, context)

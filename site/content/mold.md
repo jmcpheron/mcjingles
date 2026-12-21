@@ -2,12 +2,144 @@
 title = "The mold"
 nav = "The mold"
 kicker = "3D printing"
-summary = "A printed press board, like a carved speculaas board: press the dough in, knock the cookies out. The plastic never goes in the oven."
-status = "The mold files build and pass their checks. None has been printed yet."
+summary = "Take two: a cutter for the outline and a stamp for the pattern, with a handle that slides on. Take one, a one-piece press board, is further down the page."
+status = "The press board wasn't working, so the plan changed. The cutter and stamp files build and pass their checks; they have not been printed yet."
 scripts = ["models"]
 +++
 
-## The idea
+## Take two: a cutter and a stamp
+
+My first idea was one mold that did everything: outline, thickness and
+pattern in a single pocket. It wasn't working, so I split the job in two.
+
+- A **cutter** gives the outline, like any cookie cutter.
+- A **stamp** drops down inside the cutter and presses the pattern in.
+- A **handle** slides into a slot on the stamp's back. One handle fits every stamp.
+
+<figure>
+<img src="{{ root }}img/renders/assembly-wreath.jpg" alt="Three red printed parts stacked apart: a petal-shaped cookie cutter at the bottom, a matching stamp above it with a slot across its back, and a rounded handle above that, lined up with the slot." width="1400" height="933">
+<figcaption>The wreath set, pulled apart. The handle slides into the slot; the stamp goes down inside the cutter.</figcaption>
+</figure>
+
+Two things make the pair work together:
+
+- **The cutter holds the dough in.** Press a stamp into loose dough and the
+  dough just squashes outward. Inside the cutter it has nowhere to go except up
+  into the pattern.
+- **The stamp stops itself.** Its back plate is wider than the cutter and lands
+  on the cutter's rim. At that point the stamp's face is exactly
+  {{ params.cookie_mm | round(1) }} mm above the table, so every cookie comes out the same thickness.
+
+<figure>
+<img src="{{ root }}img/renders/stamp-wreath.jpg" alt="The wreath stamp as it is printed: a wide back plate flat on the bed, a raised petal-shaped block on top of it, and the wreath pattern cut into the top face as grooves, with a small post in the middle." width="1400" height="933">
+<figcaption>The stamp the way it prints: back down, pattern up. Grooves here become ridges on the cookie, and the post makes the hole.</figcaption>
+</figure>
+
+## How you use it
+
+<ol class="steps">
+<li><strong>Roll</strong> chilled dough on parchment, a little thicker than the cookie: about {{ (params.cookie_mm + 1) | round(0) | int }} mm.</li>
+<li><strong>Cut</strong> straight down with the cutter, and leave it there.</li>
+<li><strong>Flour</strong> the face of the stamp and tap off the extra.</li>
+<li><strong>Press</strong> the stamp down inside the cutter until its plate lands on the rim.</li>
+<li><strong>Lift</strong> the stamp straight up, then the cutter.</li>
+<li><strong>Clear</strong> the scrap dough away, and poke out the wreath's hole.</li>
+<li><strong>Sugar</strong> the tops with red and green sanding sugar.</li>
+<li><strong>Chill, then bake</strong> from cold, so the pattern sets before it slumps.</li>
+</ol>
+
+You can also skip the rolling: weigh a ball of dough, drop it into the cutter
+and press. This is how much each shape takes.
+
+<div class="table-wrap" markdown="1">
+
+| Shape | Dough for one cookie |
+| --- | --- |
+{% for s in press %}
+| {{ s.title }} | about {{ s.dough_g | round(0) | int }} g |
+{% endfor %}
+
+</div>
+
+Every one of those steps is a guess until I have done it. What actually
+happens goes in the [bake log]({{ root }}recipe/#bake-log).
+
+<figure>
+<img src="{{ root }}img/renders/stamped-wreath.jpg" alt="A model of the finished wreath cookie: eight petals, straight cut sides, two raised ridges and scattered marks on top, and a small hole in a dimple." width="1400" height="933">
+<figcaption>What should come out: straight cut sides, {{ params.cookie_mm | round(1) }} mm thick, with the pattern standing {{ params.relief_mm }} mm above that.</figcaption>
+</figure>
+
+## Printing the three parts
+
+Each part prints flat on the bed with no supports.
+
+- **Cutter:** rim down, sharp edge up.
+- **Stamp:** back plate down, pattern up, so the pattern gets the printer's
+  best detail. The roof of the handle slot is a short bridge.
+- **Handle:** lying on its side.
+
+Both the cutter and the stamp are mirror images of the cookie, because each is
+turned over to be used. The builder does that for you.
+
+<div class="table-wrap" markdown="1">
+
+| Setting | Now | Why |
+| --- | --- | --- |
+| Cookie thickness | {{ params.cookie_mm }} mm | Where the stamp stops. The [box photo]({{ root }}cookies/) says about 5.5 |
+| Cutter height | {{ params.cutter_height_mm | round(0) | int }} mm | Tall enough that the stamp is inside it before it touches the dough |
+| Cutter wall | {{ params.cutter_wall_mm }} mm, thinning to {{ params.cutter_edge_mm }} mm | Three passes of a 0.4 mm nozzle, down to one at the cutting edge |
+| Cutter rim | {{ params.cutter_rim_mm | round(0) | int }} mm wide | Something to press on, and where the stamp lands |
+| Play between stamp and cutter | {{ params.stamp_gap_mm }} mm each side | Loose enough to slide, tight enough to keep the dough in |
+| Stamp back plate | {{ params.stamp_plate_mm | round(0) | int }} mm thick | Room for the handle slot with plastic left above it |
+| Handle slot | {{ params.slot_width_mm | round(0) | int }} mm wide, {{ params.slot_depth_mm | round(0) | int }} mm deep | A dovetail: wider inside than at the surface, so the handle slides in from the side and can't pull straight out |
+| Play in the slot | {{ params.slot_fit_mm }} mm each side | If the handle is too tight or too loose, this is the number to change |
+
+</div>
+
+All of these numbers live in one small file,
+[`mold.toml`]({{ site.repo }}/blob/main/mold.toml). Change one, rebuild, reprint.
+
+Starting print settings, untested: PETG, 0.4 mm nozzle, 0.2 mm layers for the
+cutter and handle, 0.12 mm for the stamp, 3 walls, 15% infill.
+
+Things I expect to have to tune:
+
+- The fit of the handle in its slot, and of the stamp in the cutter.
+- Whether dough fills the small grooves or traps air in them.
+- Whether the cookie stays on the parchment when the stamp lifts.
+- Whether a hole this small survives the oven.
+
+{% if downloads %}
+## Download the files
+
+Built from the drawings every time this site is published. They are 3MF files,
+which most slicers open directly. **Untested prints**: start with one shape's
+cutter and stamp, plus the handle.
+
+<div class="table-wrap" markdown="1">
+
+| File | What | Size | Download |
+| --- | --- | --- | --- |
+{% for f in downloads %}
+| {{ f.title }} | {{ f.what }} | {{ f.size }} | [{{ f.file }}]({{ root }}{{ f.href }}) ({{ f.megabytes }} MB) |
+{% endfor %}
+
+</div>
+{% else %}
+## Get the files
+
+The print files are built from the drawings rather than stored. With
+[uv](https://docs.astral.sh/uv/) installed, `uv run mcjingles build` in a copy
+of [the repository]({{ site.repo }}) writes them all to `out/`.
+{% endif %}
+
+## Take one: the press board
+
+This was the first plan, and the 3D views elsewhere on this site still show
+it. It is kept here because the drawings, the checks and the reasoning carry
+over, and because a notebook should show the attempts that didn't work.
+
+### The idea
 
 Factory cookies like these are not cut out with cutters. Dough is pressed into
 shaped pockets and knocked back out, which sets the outline, the thickness and
@@ -24,7 +156,7 @@ this way for centuries, in carved wood. Mine is printed.
 Notice the cavity is a mirror image. Flip the cookie out and it reads the
 right way round.
 
-## How you use it
+### How it was meant to work
 
 <ol class="steps">
 <li><strong>Chill</strong> the dough until it is firm but still pressable.</li>
@@ -37,10 +169,7 @@ right way round.
 <li><strong>Bake</strong> from cold, so the edges set before the pattern slumps.</li>
 </ol>
 
-Every one of those steps is a guess until I have done it. What actually
-happens goes in the [bake log]({{ root }}recipe/#bake-log).
-
-## The shape of a cavity
+### The shape of a cavity
 
 A mold has one rule it must never break: nothing may overhang, or the dough
 is trapped. Everything else is about making the dough let go.
@@ -64,10 +193,7 @@ The lean and the rounding mean a cookie only reaches its full thickness about
 sharp star tip, comes out thinner. That is a feature: a full-height sliver
 would snap off anyway. The builder warns when a drawing has too much of it.
 
-All of these numbers live in one small file,
-[`mold.toml`]({{ site.repo }}/blob/main/mold.toml). Change one, rebuild, reprint.
-
-## From a drawing to a mold
+### From a drawing to a mold
 
 Each shape starts as a flat drawing with up to three layers: the **outline**,
 any **holes**, and the **detail** (ridges or grooves). The builder turns that
@@ -88,7 +214,7 @@ same four steps in your browser as you draw.
 <figcaption>The twelve-cavity board, rendered from the print file. It is 194 × 147 mm and fits a 256 mm printer bed.</figcaption>
 </figure>
 
-## What gets printed first
+### What was going to be printed first
 
 Not the big board. A **test coupon** is one cavity in a small plate, about 25 mL
 of plastic. The plan:
@@ -99,31 +225,7 @@ of plastic. The plan:
 4. Measure the baked cookies against the cavity to learn how much the dough spreads.
 5. Only then print a full board.
 
-Starting print settings, also untested: cavity facing up, no supports, PETG,
-0.4 mm nozzle, 0.12 mm layers, 3 walls, 15% infill.
-
-{% if downloads %}
-## Download the files
-
-Built from the drawings every time this site is published. They are 3MF files,
-which most slicers open directly. **Untested prints**: start with a coupon.
-
-<div class="table-wrap" markdown="1">
-
-| File | What | Size | Download |
-| --- | --- | --- | --- |
-{% for f in downloads %}
-| {{ f.title }} | {{ f.what }} | {{ f.size }} | [{{ f.file }}]({{ root }}{{ f.href }}) ({{ f.megabytes }} MB) |
-{% endfor %}
-
-</div>
-{% else %}
-## Get the files
-
-The print files are built from the drawings rather than stored. With
-[uv](https://docs.astral.sh/uv/) installed, `uv run mcjingles build` in a copy
-of [the repository]({{ site.repo }}) writes them all to `out/`.
-{% endif %}
+The board and coupon files can still be built: `uv run mcjingles build --kinds coupon --boards`.
 
 ## Food safety
 
@@ -133,18 +235,18 @@ precautions, not a guarantee.
 <div class="note warn" markdown="1">
 
 **Never in the oven, and never with warm dough.** PETG softens at roughly
-80 to 85 °C and PLA at 55 to 60 °C. The mold only ever touches cold dough, briefly.
+80 to 85 °C and PLA at 55 to 60 °C. The printed parts only ever touch cold dough, briefly.
 
 </div>
 
-- **Layer lines trap food.** Wash by hand in cool soapy water soon after use, scrub the cavities with a soft brush, and dry fully. No dishwasher.
+- **Layer lines trap food.** Wash by hand in cool soapy water soon after use, scrub the pattern with a soft brush, and dry fully. No dishwasher.
 - **Choose the filament on purpose.** Use one whose maker says it is suitable for food contact. Approvals cover the raw plastic, not the printed part, and pigments vary by brand.
 - **A stainless steel nozzle** is commonly recommended over brass for anything that touches food.
-- **Plastic wrap laid in the cavity** keeps dough off the plastic entirely, at some cost in detail.
+- **Plastic wrap between stamp and dough** keeps dough off the plastic entirely, at some cost in detail.
 
-The printed board is the prototype. The long-term answer is **silicone**: the
-builder also makes each cookie as a raised "master" on a plate. Pour food-grade
-silicone over that and you get a flexible, washable mold with no layer lines.
+If printed parts turn out to be the wrong material for this, the fallback is
+**silicone**: the builder can also make each cookie as a raised "master" on a
+plate, to pour food-grade silicone over.
 
 <figure>
 <img src="{{ root }}img/renders/master-ornament.jpg" alt="A grey plate with a raised cookie shape standing on it." width="1400" height="1050">

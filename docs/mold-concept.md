@@ -1,5 +1,11 @@
 # Mold concept
 
+> **This is the first plan, and it has been set aside.** The one-piece press
+> board described here wasn't working. The current plan is a cutter and a stamp
+> for each shape, described on [the mold page](../site/content/mold.md) and in
+> the README. The notes on what we are copying, the drawings, baking and food
+> safety still apply.
+
 How the mold is meant to work, why it is shaped the way it is, and what we need
 to find out by printing and baking. Nothing here has been tested yet; the
 numbers are starting points.

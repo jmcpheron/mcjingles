@@ -19,8 +19,8 @@ Two rules have kept this honest:
 - **Anything that can be checked by a program, is.** The mold builder has
   tests that every model is a sealed solid, fits the printer, and has the
   depth it claims.
-- **Anything that can't be checked yet says so.** Nothing has been printed or
-  baked, and every page here says which parts are guesses.
+- **Anything that can't be checked yet says so.** Every page here says which
+  parts are guesses.
 
 What follows is a log of the jobs, because they were more different from each
 other than I expected.
@@ -133,11 +133,31 @@ height-map trick in the browser as you draw.
 
 **What to check.** Whether my family can actually use the lab on a phone.
 
+## 7. Changing the plan
+
+**The ask.** The press mold wasn't working. I described a different tool out
+loud instead: a cookie cutter for the outline, a stamp that presses the
+pattern, printed face up, with a notch on the back for a handle to slide into.
+
+**What happened.** It kept the drawings and threw away the mold. The same
+height map that used to become a cavity now becomes the face of a stamp, and
+the outline becomes a cutter wall. It added two things I hadn't asked for: the
+stamp's back plate lands on the cutter's rim, so every cookie is the same
+thickness, and one handle fits every stamp.
+
+**What went wrong.** The first stamp had spikes round its edge. Tidying up the
+outline had left slivers that the code took for holes, and it dutifully grew a
+post in each one. It only showed in the rendered picture.
+
+**Lesson.** Because every shape is a drawing and not a 3D model, changing the
+whole approach meant changing the builder once, not redrawing six cookies.
+
 ## Next
 
 - **A sugar simulator.** Drop virtual sugar on a design and see where it
   stays. This is a physics problem, a different kind again.
-- **Redraw the classic five** to the measured proportions.
+- **Print the cutter and stamp**, and find out what the fits should really be.
+- **Redraw the rest of the classic five** to the measured proportions.
 - **Print a coupon, bake a cookie**, and find out how wrong all of this is.
 
 Everything, including the false starts, is in
