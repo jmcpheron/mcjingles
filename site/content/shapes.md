@@ -2,8 +2,8 @@
 title = "Shapes"
 nav = "Shapes"
 kicker = "The lineup"
-summary = "The five from the box, plus whatever my family comes up with. Every one can be turned around, and flipped between cookie and mold."
-status = "Six shapes. The classic five are first drafts and are about to be redrawn."
+summary = "The five from the box, plus whatever my family comes up with. Every one can be turned around, and flipped between the cookie and the stamp that presses it."
+status = "Six shapes. The wreath has been redrawn and the ornament partly; the bell, tree and star are still first drafts."
 scripts = ["models"]
 wide = true
 +++
@@ -49,4 +49,4 @@ idea. There are three ways in, easiest first.
 - **One piece.** A cavity makes one cookie.
 - **It must read from the outline alone**, like a shadow puppet. Sugar hides fine detail.
 - **Ridges are for sugar.** Lines and pockets on top are what make a shape hold more of it.
-- **Facing matters.** Letters and anything that points one way are mirrored in the mold automatically, so draw them the way you want the cookie to look.
+- **Facing matters.** Letters and anything that points one way are mirrored in the cutter and stamp automatically, so draw them the way you want the cookie to look.

@@ -20,7 +20,6 @@ from .products import (
     make_coupon,
     make_master,
 )
-from .relief import cookie_tile
 from .shapes import Shape, ShapeError, find_shapes, load_all
 
 KINDS = ("cutter", "stamp", "stamped", "assembly", "coupon", "master", "cookie")
@@ -40,7 +39,7 @@ def _rel(path: Path, root: Path) -> str:
 
 
 def _describe(shape: Shape) -> str:
-    tile = cookie_tile(shape, max(shape.params.resolution_mm, 0.2))
+    tile = press.stamped_tile(shape, max(shape.params.resolution_mm, 0.2))
     grams = tile.volume_ml * shape.params.dough_g_per_ml
     return (
         f"{shape.name:<12} {shape.category:<10} "
@@ -149,7 +148,7 @@ def cmd_preview(args, root: Path) -> int:
     out = (root / args.out).resolve()
     images = []
     for shape in shapes:
-        image = preview.shade(cookie_tile(shape, args.res), args.pixels)
+        image = preview.shade(press.stamped_tile(shape, args.res), args.pixels)
         path = preview.save(image, out / f"{shape.name}.png")
         images.append(image)
         print(_rel(path, root))

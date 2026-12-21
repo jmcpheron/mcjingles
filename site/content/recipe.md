@@ -137,7 +137,7 @@ have barely coloured.
 
 ## How much dough
 
-Worked out from the mold files, assuming dough weighs {{ params.dough_g_per_ml }} g per mL.
+Worked out from the print files, assuming dough weighs {{ params.dough_g_per_ml }} g per mL.
 
 <div class="table-wrap" markdown="1">
 

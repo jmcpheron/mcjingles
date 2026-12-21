@@ -3,7 +3,7 @@ title = "The cookies I remember"
 nav = "The cookies"
 kicker = "Detective work"
 summary = "What were Jingles, exactly? I have a memory, one photo of a box, and no cookie to measure. So I un-tilted the photo."
-status = "Shapes measured from the box photo. The wreath has been redrawn; the other four have not yet."
+status = "Shapes measured from the box photo. The wreath has been redrawn and the ornament partly; the other three have not yet."
 wide = false
 +++
 
@@ -107,7 +107,7 @@ the geometry that was fitted, not part of the cookie.
 <div class="pair">
 <div class="two">
 <div><img src="{{ root }}img/box/untilted-ornament.jpg" alt="The ornament cookie seen from above: a plain round disc with two long grooves and two short dashes between them."><span>From the box</span></div>
-<div><img src="{{ root }}img/previews/ornament.png" alt="My first drawing of the ornament, with a cap on top and a raised strip."><span>My first draft</span></div>
+<div><img src="{{ root }}img/first-drafts/ornament.png" alt="My first drawing of the ornament, with a cap on top and a raised strip."><span>My first draft</span></div>
 </div>
 <h3>Ornament</h3>
 <ul>
@@ -116,6 +116,10 @@ the geometry that was fitted, not part of the cookie.
 <li>The lines look cut in rather than raised, but I can't be sure.</li>
 </ul>
 <p class="confidence">Confidence: high.</p>
+<div class="redo">
+<img src="{{ root }}img/previews/ornament.png" alt="The ornament, partly redrawn: a ridge right round the edge, and a band across the middle that sags in a gentle curve and meets the ridge at both ends.">
+<p><strong>Partly redrawn.</strong> A ridge right round the edge, and the band now curves the way a stripe round a ball does. The cap is still there, so this one follows my memory more than the photo.</p>
+</div>
 </div>
 
 <div class="pair">
@@ -131,8 +135,8 @@ the geometry that was fitted, not part of the cookie.
 </ul>
 <p class="confidence">Confidence: high for the outline, low for the exact pattern.</p>
 <div class="redo">
-<img src="{{ root }}img/previews/wreath.png" alt="The redrawn wreath: eight big rounded petals, a ridge following them just inside the edge, a ridge round a tiny centre hole, and short scattered marks between the two.">
-<p><strong>Redrawn.</strong> Eight big petals and a tiny hole. A ridge inside the edge and another round the hole fence the sugar in, with scattered marks between them for greenery. Here I went with what I remember over the photo: big petals rather than a fine crimp, and marks rather than a net of ridges.</p>
+<img src="{{ root }}img/previews/wreath.png" alt="The redrawn wreath: eight big rounded petals, a ridge right round their edge, a ridge round a tiny centre hole, and short scattered marks between the two.">
+<p><strong>Redrawn.</strong> Eight big petals and a tiny hole. A ridge right at the edge and another round the hole fence the sugar in, with scattered marks between them for greenery. Here I went with what I remember over the photo: big petals rather than a fine crimp, and marks rather than a net of ridges.</p>
 </div>
 </div>
 
@@ -223,7 +227,7 @@ would love to see it. [Open an issue]({{ site.repo }}/issues) and tell me.
 The five classic drawings get redone to these proportions, and the mold gets
 shallower. The first drafts stay on this page as the "before".
 
-The wreath is done first. The other four, and the shallower mold, are still to come.
+The wreath is done first, and the ornament has its ridge and curved band. The bell, tree and star are still to come.
 
 ## Try it yourself
 

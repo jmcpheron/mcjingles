@@ -22,7 +22,6 @@ from pathlib import Path
 import numpy as np
 
 from .config import MoldParams, load_params
-from .relief import cookie_tile
 from .shapes import Shape, load_all
 
 FRONT_MATTER = "+++"
@@ -87,12 +86,12 @@ def shape_record(shape: Shape, heights_file: str, tile) -> dict:
         "category": shape.category,
         "notes": shape.notes,
         "credit": shape.credit,
-        "detail": shape.detail_mode if not shape.detail.is_empty else "plain",
+        "detail": shape.detail_mode if (not shape.drawn.is_empty or shape.border_mm > 0) else "plain",
         "width_mm": round(shape.width, 1),
         "height_mm": round(shape.height, 1),
         "thickness_mm": round(tile.max_height, 1),
         "dough_g": round(tile.volume_ml * params.dough_g_per_ml, 1),
-        "depth_mm": params.depth_mm,
+        "depth_mm": params.cookie_mm,  # the flat top; anything above it is pattern
         "base_mm": params.base_mm,
         "margin_mm": params.margin_mm,
         "heights": heights_file,
@@ -108,15 +107,25 @@ def write_shape_data(shapes: list[Shape], params: MoldParams, out: Path) -> list
     """Write one height-map file per shape plus ``shapes.json``. Returns the records."""
     folder = out / "data" / "heights"
     folder.mkdir(parents=True, exist_ok=True)
+    from . import press
+
+    def write(tile, name: str) -> str:
+        # Row 0 of a tile is the bottom of the drawing; that is also what the viewer expects.
+        packed = np.round(tile.height.astype(np.float64) * HEIGHT_UNITS_PER_MM)
+        (folder / name).write_bytes(np.clip(packed, 0, 65535).astype("<u2").tobytes())
+        return f"data/heights/{name}"
+
     records = []
     for shape in shapes:
-        tile = cookie_tile(shape, WEB_RES_MM)
-        # Row 0 of a tile is the bottom of the cookie; that is also what the viewer expects.
-        packed = np.round(tile.height.astype(np.float64) * HEIGHT_UNITS_PER_MM)
-        packed = np.clip(packed, 0, 65535).astype("<u2")
-        name = f"{shape.name}.u16"
-        (folder / name).write_bytes(packed.tobytes())
-        records.append(shape_record(shape, f"data/heights/{name}", tile))
+        tile = press.stamped_tile(shape, WEB_RES_MM)
+        record = shape_record(shape, write(tile, f"{shape.name}.u16"), tile)
+        stamp = press.stamp_tile(shape, WEB_RES_MM)
+        record["stamp"] = {
+            "heights": write(stamp, f"{shape.name}-stamp.u16"),
+            "nx": int(stamp.height.shape[1]),
+            "ny": int(stamp.height.shape[0]),
+        }
+        records.append(record)
     payload = {
         "params": {k: v for k, v in dataclasses.asdict(params).items()},
         "derived": {"flat_inset_mm": round(params.flat_inset_mm, 3), "wall_slope": round(params.wall_slope, 4)},

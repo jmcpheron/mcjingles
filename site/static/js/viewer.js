@@ -23,14 +23,19 @@ export function loadShapes(root) {
 }
 
 /** One shape's height map, in millimetres. Row 0 is the bottom of the drawing. */
-export async function loadGrid(root, shape) {
-  const r = await fetch(`${root}${shape.heights}`);
+export async function loadGrid(root, shape, part = shape) {
+  const r = await fetch(`${root}${part.heights}`);
   if (!r.ok) throw new Error(`could not load ${shape.name} (${r.status})`);
   const raw = new Uint16Array(await r.arrayBuffer());
-  if (raw.length !== shape.nx * shape.ny) throw new Error(`${shape.name}: height map is the wrong size`);
+  if (raw.length !== part.nx * part.ny) throw new Error(`${shape.name}: height map is the wrong size`);
   const h = new Float32Array(raw.length);
   for (let i = 0; i < raw.length; i++) h[i] = raw[i] / shape.units_per_mm;
-  return { h, nx: shape.nx, ny: shape.ny, res: shape.res_mm };
+  return { h, nx: part.nx, ny: part.ny, res: shape.res_mm };
+}
+
+/** The stamp that presses a shape's pattern, as it sits on the printer: back down, pattern up. */
+export function loadStamp(root, shape) {
+  return loadGrid(root, shape, shape.stamp);
 }
 
 /** A grid surface. `height(col, row)` gives y; cells where `keep` is false are left out. */
@@ -323,8 +328,11 @@ export class Viewer {
   }
 
   /** Show a new height map. Keeps the camera where it is unless `reframe` is set. */
-  setGrid(grid, { reframe = true, label = '' } = {}) {
+  setGrid(grid, { reframe = true, label = '', stamp = null } = {}) {
     this.grid = grid;
+    // With a stamp to show, the second view is the stamp; without one, a press mold made from the cookie.
+    this.stamp = stamp;
+    if (this.modeButtons) this.modeButtons.mold.textContent = stamp ? 'Stamp' : 'Mold';
     if (reframe) this.framed = false;
     if (label && this.renderer) this.renderer.domElement.setAttribute('aria-label', label);
     this.rebuild();
@@ -337,7 +345,13 @@ export class Viewer {
       child.traverse?.((o) => { if (o.geometry) o.geometry.dispose(); });
     }
     let size;
-    if (this.mode === 'mold') {
+    if (this.mode === 'mold' && this.stamp) {
+      const mesh = new THREE.Mesh(cookieGeometry(this.stamp), this.moldMat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      this.model.add(mesh);
+      size = cookieSpan(this.stamp);
+    } else if (this.mode === 'mold') {
       const mold = moldGroup(this.grid, this.moldOpts, this.moldMat);
       size = mold.userData.size;
       this.model.add(mold);
@@ -406,8 +420,11 @@ export async function startViewers(root, scope = document) {
       controls: el.dataset.controls,
       mold,
     });
-    loadGrid(root, shape)
-      .then((grid) => viewer.setGrid(grid, { label: `3D model of the ${shape.title.toLowerCase()} cookie. Drag to turn it.` }))
+    Promise.all([loadGrid(root, shape), shape.stamp ? loadStamp(root, shape) : null])
+      .then(([grid, stamp]) => viewer.setGrid(grid, {
+        stamp,
+        label: `3D model of the ${shape.title.toLowerCase()} cookie and its stamp. Drag to turn it.`,
+      }))
       .catch((err) => viewer.message(`This model did not load (${err.message}).`));
   }
 }

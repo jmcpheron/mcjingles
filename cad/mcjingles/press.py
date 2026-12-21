@@ -33,7 +33,7 @@ from shapely.ops import unary_union
 from .config import MoldParams
 from .mesh import MeshError, heights_solid, prism, to_trimesh
 from .products import Product
-from .relief import _inside_distance, _smoothstep, wall_profile
+from .relief import Tile, _inside_distance, _smoothstep, wall_profile
 from .shapes import Shape
 
 RIM_THICK_MM = 2.0  # thickness of the cutter's rim
@@ -90,16 +90,39 @@ def _check(params: MoldParams) -> None:
 # ---------- the cookie this pair of tools makes ----------
 
 
-def stamped_heights(shape: Shape, res: float | None = None):
+def stamped_detail(shape: Shape):
+    """The pattern a stamp presses, apart from the edge ridge.
+
+    Unlike a one-piece mold, a stamp can press right to the edge, so this is the
+    detail as drawn. It is only kept back from the dimple round each hole, and
+    ``border_mm`` adds a ridge round that dimple.
+    """
+    pattern = shape.drawn
+    gaps = holes(shape)
+    if gaps.is_empty:
+        return pattern
+    params = shape.params
+    dimple = replace(params, depth_mm=params.cookie_mm).flat_inset_mm + params.detail_margin_mm
+    keep_off = gaps.buffer(dimple, quad_segs=16)
+    pattern = pattern.difference(keep_off)
+    if shape.border_mm > 0:
+        ring = gaps.buffer(dimple + shape.border_mm, quad_segs=16).difference(keep_off)
+        pattern = unary_union([pattern, ring.intersection(footprint(shape))])
+    return pattern
+
+
+def stamped_heights(shape: Shape, res: float | None = None, cover=None):
     """Height of the cookie's top face on a grid, ignoring where its outline is.
 
-    Flat at ``cookie_mm``, plus the detail, minus a dimple round each hole.
-    Returns ``(xs, ys, height)`` in the cookie's own coordinates.
+    Flat at ``cookie_mm``, plus the detail and the edge ridge, minus a dimple
+    round each hole.
+    Returns ``(xs, ys, height)`` in the cookie's own coordinates. The grid is
+    just big enough for the cookie, or for ``cover`` if that is given.
     """
     params = shape.params
     res = float(res or params.resolution_mm)
     area = footprint(shape)
-    minx, miny, maxx, maxy = area.bounds
+    minx, miny, maxx, maxy = (cover if cover is not None else area).bounds
     half_x = math.ceil(max(abs(minx), abs(maxx)) / res) + 3
     half_y = math.ceil(max(abs(miny), abs(maxy)) / res) + 3
     xs = np.arange(-half_x, half_x + 1) * res
@@ -117,22 +140,57 @@ def stamped_heights(shape: Shape, res: float | None = None):
         dist = shapely.distance(gaps, shapely.points(X[near], Y[near]))
         height[near] = np.minimum(height[near], wall_profile(np.minimum(dist, reach), dimple))
 
-    if not shape.detail.is_empty and params.relief_mm > 0:
+    if params.relief_mm > 0:
         ramp = max(params.relief_ramp_mm, res)
-        in_detail, d_detail = _inside_distance(shape.detail, xs, ys, res, ramp)
-        bump = params.relief_mm * _smoothstep(d_detail / ramp)
+        bump = np.zeros_like(height)
+        pattern = stamped_detail(shape)
+        if not pattern.is_empty:
+            in_detail, d_detail = _inside_distance(pattern, xs, ys, res, ramp)
+            bump = np.where(in_detail, _smoothstep(d_detail / ramp), 0.0)
+        if shape.border_mm > 0:
+            # The edge ridge: full height from the very edge, sloping down on its inner side only.
+            # Its outer face is the cutter wall, so on the stamp it is a step open to the side.
+            wide = shape.border_mm
+            inside, d_edge = _inside_distance(area, xs, ys, res, wide)
+            edge = np.where(inside, _smoothstep((wide - d_edge) / ramp), 1.0)  # carried on past the edge
+            bump = np.maximum(bump, edge)
         sign = 1.0 if shape.detail_mode == "raised" else -1.0
-        height = height + np.where(in_detail, sign * bump, 0.0)
+        height = height + sign * params.relief_mm * bump
 
     return xs, ys, np.clip(height, POST_GAP_MM, None)
 
 
-def stamped_volume_ml(shape: Shape, res: float = 0.2) -> float:
-    """How much dough one cut-and-stamped cookie takes. Quick, from the grid alone."""
+def stamped_tile(shape: Shape, res: float | None = None) -> Tile:
+    """The cut-and-stamped cookie as a height map: zero outside it and in its holes."""
+    res = float(res or shape.params.resolution_mm)
     xs, ys, heights = stamped_heights(shape, res)
     X, Y = np.meshgrid(xs, ys)
     inside = shapely.contains_xy(shape.outline, X, Y)
-    return float(heights[inside].sum()) * res * res / 1000.0
+    return Tile(np.where(inside, heights, 0.0).astype(np.float32), res)
+
+
+def stamp_tile(shape: Shape, res: float | None = None) -> Tile:
+    """The stamp as printed (back down, pattern up) as a height map, for the website's 3D view.
+
+    Everything about the stamp is a height map except the handle slot underneath.
+    """
+    params = shape.params
+    res = float(res or params.resolution_mm)
+    plate = plate_outline(shape)
+    xs, ys, cookie = stamped_heights(shape, res, cover=plate)
+    X, Y = np.meshgrid(xs, ys)
+    face = params.stamp_plate_mm + params.cutter_height_mm - cookie
+    heights = np.where(
+        shapely.contains_xy(plunger_outline(shape), X, Y),
+        face,
+        np.where(shapely.contains_xy(plate, X, Y), params.stamp_plate_mm, 0.0),
+    )
+    return Tile(np.ascontiguousarray(heights[:, ::-1]).astype(np.float32), res)
+
+
+def stamped_volume_ml(shape: Shape, res: float = 0.2) -> float:
+    """How much dough one cut-and-stamped cookie takes. Quick, from the grid alone."""
+    return stamped_tile(shape, res).volume_ml
 
 
 def _field(xs, ys, heights, res: float, simplify_mm: float) -> manifold3d.Manifold:

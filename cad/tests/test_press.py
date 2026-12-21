@@ -3,6 +3,7 @@
 from dataclasses import replace
 from pathlib import Path
 
+import numpy as np
 import pytest
 from shapely.geometry import Polygon, box
 
@@ -175,3 +176,73 @@ def test_dough_estimate_matches_the_model(shapes):
     quick = press.stamped_volume_ml(shape, 0.2)
     exact = press.make_stamped_cookie(shape, 0.1).dough_ml
     assert quick == pytest.approx(exact, rel=0.03)
+
+
+def test_border_puts_a_ridge_right_at_the_edge_of_the_stamped_cookie(tmp_path):
+    """The ridge is full height at the very edge; the cutter wall is its outer face."""
+    path = tmp_path / "edged.svg"
+    path.write_text(SVG.format('<g id="outline"><circle cx="50" cy="50" r="45"/></g>'))
+    path.with_suffix(".toml").write_text("border_mm = 2.3\n")
+    shape = load_shape(path, PARAMS)
+    tile = press.stamped_tile(shape, 0.1)
+    row = tile.height[tile.height.shape[0] // 2]
+    edge = int(np.flatnonzero(row > 0)[0])
+    tall, flat = PARAMS.cookie_mm + PARAMS.relief_mm, PARAMS.cookie_mm
+    assert row[edge + 1] == pytest.approx(tall, abs=0.02)  # no gap at the edge
+    assert row[edge + 15] == pytest.approx(tall, abs=0.02)  # still up 1.5 mm in
+    assert row[edge + 30] == pytest.approx(flat, abs=0.02)  # and down again by 3 mm in
+    assert row[len(row) // 2] == pytest.approx(flat, abs=0.02)
+
+    # On the stamp that is a step round the rim of the face, not a groove with two sides.
+    stamp = press.stamp_solid(shape, COARSE)
+    plain = PARAMS.stamp_plate_mm + PARAMS.cutter_height_mm - PARAMS.cookie_mm
+    assert to_trimesh(stamp).extents[2] == pytest.approx(plain, abs=0.01)
+    rim = press.plunger_outline(shape).area - press.plunger_outline(shape).buffer(-(2.3 - PARAMS.relief_ramp_mm)).area
+    lost = press.plunger_outline(shape).area - stamp.slice(plain - 0.1).area()
+    assert lost == pytest.approx(rim, rel=0.2)
+
+
+def test_a_one_piece_mold_still_keeps_its_border_off_the_wall(shapes):
+    from mcjingles.relief import cookie_tile
+
+    tile = cookie_tile(shapes["ornament"], COARSE)
+    row = tile.height[tile.height.shape[0] // 2]
+    edge = int(np.flatnonzero(row > 0)[0])
+    assert row[edge + 1] < 3  # the sloped wall, not a ridge
+
+
+def test_drawn_detail_reaches_the_edge_and_joins_the_ridge(shapes):
+    """The ornament's band runs out to the edge ridge with no slit between them."""
+    shape = shapes["ornament"]
+    assert shape.border_mm > 0
+    assert shape.drawn.distance(shape.outline.exterior) < 0.05  # the drawing touches the edge
+    tile = press.stamped_tile(shape, 0.1)
+    tall = PARAMS.cookie_mm + PARAMS.relief_mm
+    # Follow the band across the cookie: it sags, so look just below the middle.
+    row = tile.height[int(tile.height.shape[0] * 0.47)]
+    on = np.flatnonzero(row > 0)
+    assert row[on[0] + 1 : on[-1]].min() == pytest.approx(tall, abs=0.05)
+
+
+def test_wreath_has_a_ridge_at_the_edge_and_one_round_the_hole(shapes):
+    shape = shapes["wreath"]
+    tile = press.stamped_tile(shape, 0.1)
+    row = tile.height[tile.height.shape[0] // 2]
+    tall = PARAMS.cookie_mm + PARAMS.relief_mm
+    on = np.flatnonzero(row > 0)
+    assert row[on[0] + 1] == pytest.approx(tall, abs=0.02)
+    centre = len(row) // 2
+    inner = row[centre : centre + 80]  # out from the hole: hole, dimple, ridge, flat
+    assert inner[0] == 0
+    assert inner.max() == pytest.approx(tall, abs=0.02)
+    assert inner[-1] <= tall
+
+
+def test_stamp_height_map_matches_the_printed_stamp(shapes):
+    """The website draws the stamp from a height map; it must be the same stamp."""
+    shape = shapes["wreath"]
+    tile = press.stamp_tile(shape, 0.2)
+    mesh = press.make_stamp(shape, 0.2).mesh
+    assert tile.max_height == pytest.approx(mesh.extents[2], abs=0.05)
+    slot = PARAMS.slot_width_mm * PARAMS.slot_depth_mm * (PARAMS.handle_length_mm + 10) / 1000
+    assert tile.volume_ml == pytest.approx(mesh.volume / 1000, abs=slot + 0.5)

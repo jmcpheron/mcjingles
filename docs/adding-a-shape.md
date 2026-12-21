@@ -34,8 +34,8 @@ The cookie is about 42 mm across, so think bold and chunky.
 - **Fat parts only.** Anything narrower than about 4.5 mm (legs, antlers,
   tails, pointy tips) comes out thin and snaps off. Aim for 6 mm or more.
 - **One piece.** Everything in the outline must touch or overlap.
-- **Keep detail away from the edge.** The outer 3 mm of the cookie is sloped
-  wall, so detail there is trimmed off.
+- **Detail can run right to the edge.** The stamp presses it there and the
+  cutter wall finishes it off. Anything drawn outside the outline is cut off.
 - **Detail lines at least 1.2 mm thick**, and 2 mm is safer. Fine lines vanish
   in the oven.
 - **A few big features beat many small ones.** Sugar goes on top of all of it.
@@ -81,7 +81,7 @@ credit = "Aunt Carol"
 notes = "Three stacked balls and a hat."
 
 detail = "raised"     # or "engraved" to press the pattern into the cookie
-border_mm = 1.6       # adds a ridge that follows the outline
+border_mm = 2.3       # adds a ridge right round the edge, and round any hole
 
 [mold]                # override any setting from mold.toml for this shape only
 size_mm = 46

@@ -1,16 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Round ornament with a cap on top and a wide strip across the middle. -->
+  <!-- Round ornament with a cap on top and a wide band across the middle. The
+       band sags a little, the way a stripe round a ball does, and runs out to
+       the edge on both sides, where it meets the ridge that border_mm in
+       ornament.toml puts round the whole cookie. -->
   <g id="outline" fill="#d9b98a">
     <circle cx="50" cy="54" r="44"/>
     <rect x="40" y="2" width="20" height="16" rx="4"/>
   </g>
   <g id="detail">
-    <!-- The wide strip, with its ends following the curve of the ornament -->
-    <path fill="#b5462f" d="M 14.4 46 L 85.6 46 A 36.5 36.5 0 0 1 85.6 62 L 14.4 62 A 36.5 36.5 0 0 1 14.4 46 Z"/>
-    <!-- A thin line above and below it -->
+    <!-- The band: curved top and bottom, its ends following the ornament's edge -->
+    <path fill="#b5462f" d="M 7.15 44 Q 50 56 92.85 44 A 44 44 0 0 1 93.59 60 Q 50 72 6.41 60 A 44 44 0 0 1 7.15 44 Z"/>
+    <!-- A thin line above and below it, curved to match -->
     <g fill="none" stroke="#b5462f" stroke-width="4.2" stroke-linecap="round">
-      <path d="M 25 36 L 75 36"/>
-      <path d="M 25 72 L 75 72"/>
+      <path d="M 24 32 Q 50 42 76 32"/>
+      <path d="M 27 74 Q 50 84 73 74"/>
     </g>
   </g>
 </svg>

@@ -149,6 +149,12 @@ thickness, and one handle fits every stamp.
 outline had left slivers that the code took for holes, and it dutifully grew a
 post in each one. It only showed in the rendered picture.
 
+**Then a correction.** The ridge round the wreath sat a couple of millimetres
+in from the edge, a leftover from the press mold, where the sloped wall needed
+that room. I asked for it right at the edge: the stamp just steps down at its
+rim, and the cutter wall becomes the ridge's outer face. The ornament got the
+same ridge and a band with a curve in it.
+
 **Lesson.** Because every shape is a drawing and not a 3D model, changing the
 whole approach meant changing the builder once, not redrawing six cookies.
 

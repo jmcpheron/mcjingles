@@ -10,8 +10,8 @@ name:
 
 A shape may have a ``.toml`` file beside it with a title, credit and notes, plus
 ``detail = "engraved"`` to cut the decoration in rather than raise it,
-``border_mm`` to add a ridge that follows the outline, and a ``[mold]`` table
-overriding any setting from ``mold.toml``.
+``border_mm`` to add a ridge round the cookie's edge and round any hole, and a
+``[mold]`` table overriding any setting from ``mold.toml``.
 
 If the file has no such layers, the largest shape is taken as the outline and
 everything else as detail.
@@ -52,12 +52,14 @@ class Shape:
     path: Path
     params: MoldParams
     outline: Polygon  # mm, centred on the origin, y up, cookie face-up
-    detail: BaseGeometry  # mm, already trimmed to the flat top of the cookie
+    detail: BaseGeometry  # mm; for the one-piece press mold: kept off the sloped wall, border included
     detail_mode: str = "raised"  # "raised" or "engraved", as seen on the cookie
     title: str = ""
     credit: str = ""
     notes: str = ""
     warnings: list[str] = field(default_factory=list)
+    drawn: BaseGeometry = field(default_factory=Polygon)  # mm; the detail as drawn, right to the edge
+    border_mm: float = 0.0  # width of the ridge round the edge and round holes; 0 for none
 
     @property
     def width(self) -> float:
@@ -293,17 +295,21 @@ def load_shape(svg_path: Path, base: MoldParams, category: str = "") -> Shape:
             "thin there and may break; fatten those parts or make the cookie bigger"
         )
 
-    # Detail only makes sense on the flat top, away from the sloped wall.
+    # A stamp can press detail right up to the cookie's edge, so keep all that lies on the cookie.
+    drawn = Polygon()
+    if not detail.is_empty:
+        area = detail.area
+        drawn = _polygons_only(detail.intersection(outline))
+        outside = 1.0 - (drawn.area / area if area else 0.0)
+        if outside > 0.02:
+            warnings.append(
+                f"{outside:.0%} of the detail lies outside the cookie's outline and was trimmed off"
+            )
+
+    # In a one-piece mold, detail only makes sense on the flat top, away from the sloped wall.
     allowed = outline.buffer(-(inset + params.detail_margin_mm), quad_segs=16)
     if not detail.is_empty:
-        drawn = detail.area
         detail = _polygons_only(detail.intersection(allowed))
-        trimmed = 1.0 - (detail.area / drawn if drawn else 0.0)
-        if trimmed > 0.02:
-            warnings.append(
-                f"{trimmed:.0%} of the detail sat within {inset + params.detail_margin_mm:.1f} mm "
-                "of the edge and was trimmed off; move it toward the middle"
-            )
         if not detail.is_empty:
             half = params.min_feature_mm / 2.0
             sturdy = detail.buffer(-half, quad_segs=8).buffer(half, quad_segs=8)
@@ -314,7 +320,8 @@ def load_shape(svg_path: Path, base: MoldParams, category: str = "") -> Shape:
                     "and will print and bake faintly; thicken it"
                 )
 
-    # An optional ridge that follows the outline, just inside the wall.
+    # An optional ridge that follows the outline. In a one-piece mold it sits just
+    # inside the wall; the cutter and stamp put it right at the edge (see press.py).
     if border > 0:
         ring = allowed.difference(allowed.buffer(-border, quad_segs=16))
         if ring.is_empty:
@@ -334,6 +341,8 @@ def load_shape(svg_path: Path, base: MoldParams, category: str = "") -> Shape:
         credit=str(meta.get("credit", "")),
         notes=str(meta.get("notes", "")),
         warnings=warnings,
+        drawn=drawn,
+        border_mm=border,
     )
 
 

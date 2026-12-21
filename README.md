@@ -28,16 +28,17 @@ wasn't working, so each shape is now a **cutter** for the outline and a **stamp*
 for the pattern. Those files build and pass their checks, but they have not been
 printed yet.
 
-The shapes below are first drafts, drawn from memory. The box photo has since
-been measured ([site/content/cookies.md](site/content/cookies.md)) and the
-classic five are due to be redrawn: rounder, fatter and thinner.
+Most of the shapes below are first drafts, drawn from memory. The box photo has
+since been measured ([site/content/cookies.md](site/content/cookies.md)). The
+wreath has been redrawn and the ornament partly; the bell, tree and star are
+still to come.
 
 ## The shapes
 
 | Shape | Set | Notes |
 | --- | --- | --- |
-| Ornament | Classic | Round bauble with a cap and a wide strip across the middle |
-| Wreath | Classic | Scalloped ring with a rope pattern that holds lots of sugar |
+| Ornament | Classic | Round bauble with a cap, a ridge round the edge and a curved band across the middle |
+| Wreath | Classic | Eight petals, a tiny hole, ridges at the edge and round the hole to fence in the sugar |
 | Bell | Classic | Plain |
 | Tree | Classic | Plain |
 | Star | Classic | Plain |

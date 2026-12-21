@@ -30,9 +30,17 @@ Two things make the pair work together:
   on the cutter's rim. At that point the stamp's face is exactly
   {{ params.cookie_mm | round(1) }} mm above the table, so every cookie comes out the same thickness.
 
+<div class="viewer" data-shape="wreath" data-mode="mold"></div>
+<p class="caption">The wreath stamp the way it prints: back down, pattern up. Drag to turn it, and switch to <strong>Cookie</strong> to see what it presses.</p>
+
+Grooves in the stamp become ridges on the cookie, and the post makes the hole.
+The ridge round the edge is not a groove but a **step**, open to the side: the
+cutter wall is the ridge's outer face, so the ridge stands right at the edge of
+the cookie.
+
 <figure>
-<img src="{{ root }}img/renders/stamp-wreath.jpg" alt="The wreath stamp as it is printed: a wide back plate flat on the bed, a raised petal-shaped block on top of it, and the wreath pattern cut into the top face as grooves, with a small post in the middle." width="1400" height="933">
-<figcaption>The stamp the way it prints: back down, pattern up. Grooves here become ridges on the cookie, and the post makes the hole.</figcaption>
+<img src="{{ root }}img/renders/stamp-wreath.jpg" alt="The wreath stamp as it is printed: a wide back plate flat on the bed, a raised petal-shaped block on top of it with a step cut round its rim, short grooves scattered across its top face, and a small post in the middle." width="1400" height="933">
+<figcaption>The same stamp, rendered from the print file.</figcaption>
 </figure>
 
 ## How you use it
@@ -65,8 +73,8 @@ Every one of those steps is a guess until I have done it. What actually
 happens goes in the [bake log]({{ root }}recipe/#bake-log).
 
 <figure>
-<img src="{{ root }}img/renders/stamped-wreath.jpg" alt="A model of the finished wreath cookie: eight petals, straight cut sides, two raised ridges and scattered marks on top, and a small hole in a dimple." width="1400" height="933">
-<figcaption>What should come out: straight cut sides, {{ params.cookie_mm | round(1) }} mm thick, with the pattern standing {{ params.relief_mm }} mm above that.</figcaption>
+<img src="{{ root }}img/renders/stamped-wreath.jpg" alt="A model of the finished wreath cookie: eight petals, straight cut sides, a raised ridge right round the edge, another round a small hole in a dimple, and scattered marks between them." width="1400" height="933">
+<figcaption>What should come out: straight cut sides, {{ params.cookie_mm | round(1) }} mm thick, with the pattern and the edge ridge standing {{ params.relief_mm }} mm above that.</figcaption>
 </figure>
 
 ## Printing the three parts
@@ -135,9 +143,9 @@ of [the repository]({{ site.repo }}) writes them all to `out/`.
 
 ## Take one: the press board
 
-This was the first plan, and the 3D views elsewhere on this site still show
-it. It is kept here because the drawings, the checks and the reasoning carry
-over, and because a notebook should show the attempts that didn't work.
+This was the first plan. It is kept here because the drawings, the checks and
+the reasoning carry over, and because a notebook should show the attempts that
+didn't work. (The [Shape Lab]({{ root }}lab/) still draws its molds this way.)
 
 ### The idea
 
@@ -150,8 +158,10 @@ The home version of that is a **press board**: a flat plate with a shallow
 cavity for each cookie. Dutch speculaas and German springerle have been made
 this way for centuries, in carved wood. Mine is printed.
 
-<div class="viewer" data-shape="wreath" data-mode="mold"></div>
-<p class="caption">A one-cookie test mold for the wreath. Drag to turn it, and switch to <strong>Cookie</strong> to see what comes out.</p>
+<figure>
+<img src="{{ root }}img/renders/coupon-wreath.jpg" alt="A red square block with a wreath-shaped pocket in it: sloping sides, a pattern in the floor and a post in the middle." width="1400" height="933">
+<figcaption>A one-cookie test mold for the wreath.</figcaption>
+</figure>
 
 Notice the cavity is a mirror image. Flip the cookie out and it reads the
 right way round.

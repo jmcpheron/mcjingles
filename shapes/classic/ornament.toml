@@ -1,3 +1,5 @@
 title = "Ornament"
 credit = "The original lineup"
-notes = "Round bauble with a cap, a wide strip across the middle and a thin line either side."
+notes = "Round bauble with a cap, a ridge round the edge, and a curved band across the middle with a thin line either side."
+
+border_mm = 2.3   # the ridge round the edge
